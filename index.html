@@ -61,6 +61,7 @@ const pages = [
 {tag:"Made with friendship",emoji:"🥂",title:"Once again, Happy New Year!",body:"Keep shining, keep smiling, and keep being YOU. Lots of bestu wala pyaar! ❤️ — Sujal",fire:true,btn:"Replay from start ↻",end:true}
 ];
 let index=0;
+let memoryIndex=0;
 const card=document.getElementById('card');
 function render(){
  const p=pages[index]; document.getElementById('counter').textContent=String(index+1).padStart(2,'0')+' / '+pages.length;
@@ -69,8 +70,12 @@ function render(){
  let html=`<div class="kicker">${p.tag}</div><div class="emoji">${p.emoji}</div><h1>${p.title}</h1>`;
  if(p.body) html+=`<p class="${p.letter?'letter':''}">${p.body}</p>`;
  if(p.list) html+=`<ul>${p.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
- if(p.gallery) html+=`<div class="gallery">${Array.from({length:7},(_,i)=>`<img src="photos/photo${i+1}.jpg" alt="Memory ${i+1}" onerror="this.style.opacity='.22';this.title='Add photos/photo${i+1}.jpg'">`).join('')}</div>`;
- html+=`<div class="actions">${index>0?'<button class="back" onclick="prev()">← Back</button>':''}<button onclick="next()">${p.btn}</button></div>`;
+ if(p.gallery) {
+   const memoryNumber=memoryIndex+1;
+   html+=`<div class="gallery"><img src="photos/photo${memoryNumber}.jpg" alt="Memory ${memoryNumber}" onerror="this.style.opacity='.22';this.title='Add photos/photo${memoryNumber}.jpg'"></div>`;
+ }
+ const galleryButton=p.gallery && memoryIndex===6?'Important Batt':p.btn;
+ html+=`<div class="actions">${index>0?'<button class="back" onclick="prev()">← Back</button>':''}<button onclick="next()">${galleryButton}</button></div>`;
  card.innerHTML=html; if(p.fire) fireworks();
 }
 function startCelebration(){
@@ -107,9 +112,16 @@ function startCelebration(){
 }
 function next(){
  if(index===0){startCelebration();return}
+ if(index===3){
+   if(memoryIndex<6){
+     memoryIndex++;
+     render();
+     return;
+   }
+ }
  if(index===pages.length-1){index=0}else{index++}render();if(index===7||index===11)fireworks()
 }
-function prev(){index=Math.max(0,index-1);render()}
+function prev(){if(index===3||index===4)memoryIndex=0;index=Math.max(0,index-1);render()}
 render();
 // Lightweight canvas fireworks
 const c=document.getElementById('sky'),ctx=c.getContext('2d');let W,H,particles=[];
