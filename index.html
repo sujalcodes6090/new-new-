@@ -40,43 +40,31 @@ ul{padding-left:20px;text-align:left;line-height:2;color:#ffeaf5}
 .countdown-number{font-size:clamp(110px,30vw,220px);font-weight:900;line-height:.9;background:linear-gradient(180deg,#fff,#ffc5e2,#ffe18a);color:transparent;background-clip:text;filter:drop-shadow(0 12px 35px #ff5caa55);animation:countPop .8s ease}
 .countdown-happy{font-size:clamp(42px,10vw,92px);font-weight:900;margin:0;background:linear-gradient(90deg,#fff,#ffc5e2,#ffe18a);color:transparent;background-clip:text;filter:drop-shadow(0 12px 35px #ff5caa55);animation:countPop .8s ease}
 @keyframes countPop{0%{opacity:0;transform:scale(.55)}25%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
-.teddy-scene{position:absolute;left:50%;top:28%;width:min(360px,78vw);height:min(330px,52vh);transform:translateX(-50%) translateX(-70vw) scale(.62);opacity:0;pointer-events:none;z-index:22}
-.teddy-scene.hidden{opacity:0!important}
-.teddy-scene.appear{animation:teddyCome 4.2s cubic-bezier(.18,.72,.22,1) forwards}
-.teddy{position:absolute;left:50%;bottom:0;width:210px;height:265px;transform:translateX(-50%)}
-.teddy-ear{position:absolute;top:7px;width:68px;height:68px;border-radius:50%;background:#a96f48;border:9px solid #6f412b;box-shadow:inset 0 0 0 10px #c48a60}
-.teddy-ear.left{left:18px}.teddy-ear.right{right:18px}
-.teddy-head{position:absolute;z-index:3;left:50%;top:25px;width:145px;height:135px;transform:translateX(-50%);border-radius:46% 46% 48% 48%;background:#a96f48;border:6px solid #74462f;box-shadow:inset -12px -12px 20px #87573855,inset 10px 8px 15px #d1a17a55}
-.teddy-muzzle{position:absolute;left:50%;bottom:20px;width:72px;height:54px;transform:translateX(-50%);border-radius:50%;background:#d5ad7f}
-.teddy-nose{position:absolute;z-index:2;left:50%;top:7px;width:25px;height:18px;transform:translateX(-50%);border-radius:48%;background:#3a2924}
-.teddy-mouth{position:absolute;left:50%;top:25px;width:24px;height:15px;transform:translateX(-50%);border-left:3px solid #3a2924;border-bottom:3px solid #3a2924;border-radius:0 0 0 18px}
-.teddy-eye{position:absolute;z-index:4;top:49px;width:13px;height:17px;border-radius:50%;background:#2b2020;box-shadow:0 0 0 3px #b97d52}
-.teddy-eye.left{left:48px}.teddy-eye.right{right:48px}
-.teddy-body{position:absolute;z-index:1;left:50%;bottom:0;width:150px;height:145px;transform:translateX(-50%);border-radius:48% 48% 42% 42%;background:#9b6542;border:6px solid #74462f;box-shadow:inset -10px -8px 16px #75452e55}
-.teddy-belly{position:absolute;left:50%;bottom:18px;width:78px;height:88px;transform:translateX(-50%);border-radius:50%;background:#cf9d72}
-.teddy-arm{position:absolute;z-index:5;top:105px;width:58px;height:125px;border-radius:40px;background:#9b6542;border:6px solid #74462f;transform-origin:top center}
-.teddy-arm.left{left:-2px;transform:rotate(24deg)}.teddy-arm.right{right:-2px;transform:rotate(-50deg);animation:rightHand 3.8s ease-in-out forwards}
-.teddy-leg{position:absolute;z-index:0;bottom:-8px;width:68px;height:82px;border-radius:45%;background:#92583a;border:6px solid #74462f}
-.teddy-leg.left{left:20px;animation:leftWalk .6s ease-in-out infinite alternate}.teddy-leg.right{right:20px;animation:rightWalk .6s ease-in-out infinite alternate}
-.teddy-shadow{position:absolute;left:50%;bottom:-19px;width:180px;height:24px;transform:translateX(-50%);border-radius:50%;background:#0009;filter:blur(5px)}
-.bouquet{position:absolute;z-index:9;right:-76px;bottom:-2px;width:112px;height:150px;transform:rotate(-8deg);filter:drop-shadow(0 10px 12px #0007);animation:bouquetForward 4.2s cubic-bezier(.18,.72,.22,1) forwards}
-.bouquet-wrap{position:absolute;z-index:1;left:29px;bottom:-4px;width:62px;height:78px;background:linear-gradient(135deg,#f7ead8,#d7b7a3);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:8px}
-.bouquet-ribbon{position:absolute;z-index:3;left:43px;bottom:21px;width:38px;height:13px;border-radius:50%;background:#df1f45;transform:rotate(-5deg)}
-.flower{position:absolute;z-index:2;width:42px;height:42px;border-radius:50%;background:#b20d2d;box-shadow:inset 0 0 0 8px #e43755,inset 0 0 0 12px #9d1028}
-.flower:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:#ffd978}
-.flower.f1{left:10px;top:42px}.flower.f2{left:38px;top:14px}.flower.f3{right:-2px;top:47px}.flower.f4{left:36px;top:63px}.flower.f5{left:2px;top:78px}
-.bouquet-stem{position:absolute;z-index:0;left:49px;bottom:8px;width:8px;height:92px;border-radius:8px;background:#4d7435;transform:rotate(-4deg)}
-.bouquet-label{position:absolute;z-index:12;left:50%;top:-54px;min-width:max-content;transform:translateX(-50%) translateY(12px) scale(.8);padding:9px 15px;border-radius:999px;background:#fff;color:#a41438;font-family:Georgia,serif;font-size:19px;font-weight:800;box-shadow:0 8px 25px #0005;opacity:0;animation:labelAppear 4.2s ease forwards}
-@keyframes teddyCome{0%{opacity:0;transform:translateX(-50%) translateX(-70vw) scale(.62)}12%{opacity:1}52%{opacity:1;transform:translateX(-50%) translateX(-8vw) scale(.82)}72%{opacity:1;transform:translateX(-50%) translateX(0) scale(.96)}100%{opacity:1;transform:translateX(-50%) translateX(0) scale(1.12)}}
-@keyframes rightHand{0%,45%{transform:rotate(-50deg)}58%,100%{transform:rotate(-76deg)}}
-@keyframes bouquetForward{0%,58%{transform:rotate(-8deg) translate(0,0) scale(.88)}82%,100%{transform:rotate(-18deg) translate(78px,-28px) scale(1.35)}}
-@keyframes labelAppear{0%,62%{opacity:0;transform:translateX(-50%) translateY(12px) scale(.8)}78%,100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
-@keyframes leftWalk{from{transform:rotate(8deg)}to{transform:rotate(-8deg)}}
-@keyframes rightWalk{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+
+/* Muted New Year teddy video + animated greeting */
+.celebration-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;gap:12px}
+.celebration-stage[hidden]{display:none!important}
+.celebration-video{display:block;width:min(390px,82vw);height:min(72vh,145vw);object-fit:contain;border-radius:22px;filter:drop-shadow(0 18px 38px #0009);animation:videoReveal .9s cubic-bezier(.2,.8,.2,1) both}
+.celebration-message{position:absolute;z-index:3;top:5%;left:50%;width:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;text-shadow:0 4px 20px #4b102e,0 1px 5px #000}
+.celebration-message span{display:block;font-weight:900;opacity:0;letter-spacing:1px;background:linear-gradient(90deg,#fff,#ffd4e8,#ffe18a);color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 5px 18px #ff5caa88)}
+.celebration-message .for-you{font-family:Georgia,serif;font-size:clamp(27px,6vw,42px);animation:greetingPop .8s cubic-bezier(.2,.8,.2,1) .35s forwards}
+.celebration-message .happy{font-size:clamp(30px,7vw,52px);line-height:1.05;animation:greetingPop .9s cubic-bezier(.2,.8,.2,1) 1.05s forwards}
+@keyframes videoReveal{from{opacity:0;transform:scale(.82) translateY(22px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes greetingPop{0%{opacity:0;transform:translateY(22px) scale(.75)}70%{opacity:1;transform:translateY(-4px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.celebration-video{width:min(88vw,390px);height:min(72vh,158vw);border-radius:18px}.celebration-message{top:4%}}
 </style>
 </head>
 <body><canvas id="sky"></canvas><div class="glow"></div><div class="progress" id="progress"></div><div class="counter" id="counter">01 / 12</div>
-<div class="countdown-overlay" id="countdownOverlay" hidden><div class="countdown-content"><div class="countdown-number" id="countdownText"></div></div><div class="teddy-scene" id="teddyScene" aria-hidden="true"><div class="teddy"><div class="teddy-shadow"></div><div class="teddy-ear left"></div><div class="teddy-ear right"></div><div class="teddy-head"><div class="teddy-eye left"></div><div class="teddy-eye right"></div><div class="teddy-muzzle"><div class="teddy-nose"></div><div class="teddy-mouth"></div></div></div><div class="teddy-body"><div class="teddy-belly"></div></div><div class="teddy-leg left"></div><div class="teddy-leg right"></div><div class="teddy-arm left"></div><div class="teddy-arm right"></div><div class="bouquet"><div class="bouquet-label">Apke liye</div><div class="bouquet-stem"></div><div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><div class="flower f4"></div><div class="flower f5"></div><div class="bouquet-wrap"></div><div class="bouquet-ribbon"></div></div></div></div></div>
+<div class="countdown-overlay" id="countdownOverlay" hidden>
+ <div class="countdown-content" id="countdownContent"><div class="countdown-number" id="countdownText"></div></div>
+ <div class="celebration-stage" id="celebrationStage" hidden>
+  <video class="celebration-video" id="celebrationVideo" src="newyear-video.mp4" muted playsinline preload="auto"></video>
+  <div class="celebration-message" aria-label="Aapke liye, Happy New Year">
+   <span class="for-you">Aapke liye ❤️</span>
+   <span class="happy">Happy New Year!</span>
+  </div>
+ </div>
+</div>
 <main class="wrap"><section class="card" id="card" aria-live="polite"></section></main>
 <script>
 const pages = [
@@ -114,11 +102,16 @@ function render(){
 function startCelebration(){
  const overlay=document.getElementById('countdownOverlay');
  const text=document.getElementById('countdownText');
- const teddy=document.getElementById('teddyScene');
+ const countdownContent=document.getElementById('countdownContent');
+ const stage=document.getElementById('celebrationStage');
+ const video=document.getElementById('celebrationVideo');
  overlay.hidden=false;
  overlay.classList.remove('hidden');
- teddy.classList.remove('appear','hidden');
- teddy.style.display='block';
+ countdownContent.style.display='flex';
+ stage.hidden=true;
+ video.pause();
+ video.currentTime=0;
+ video.muted=true;
  let countdown=3;
  text.className='countdown-number';
  text.textContent=countdown;
@@ -136,22 +129,32 @@ function startCelebration(){
      text.textContent='Happy New Year!';
      for(let i=0;i<8;i++)setTimeout(()=>burst(),i*180);
      setTimeout(()=>{
-       text.style.opacity='0';
-       void text.offsetWidth;
-       teddy.classList.add('appear');
-     },1100);
-     setTimeout(()=>{
-       overlay.classList.add('hidden');
-       teddy.classList.add('hidden');
+       countdownContent.style.display='none';
+       stage.hidden=false;
+       video.muted=true;
+       const finishCelebration=()=>{
+         overlay.classList.add('hidden');
+         setTimeout(()=>{
+           video.pause();
+           video.currentTime=0;
+           stage.hidden=true;
+           overlay.hidden=true;
+           overlay.classList.remove('hidden');
+           countdownContent.style.display='flex';
+           index=1;
+           render();
+         },500);
+       };
+       video.onended=finishCelebration;
+       video.play().catch(()=>{
+         // If autoplay is blocked, the muted video remains visible with the greeting.
+       });
+       // Fallback in case a browser does not fire the video ended event.
        setTimeout(()=>{
-         teddy.classList.remove('appear','hidden');
-         teddy.style.display='none';
-         text.style.opacity='';
-         overlay.hidden=true;
-         index=1;
-         render();
-       },500);
-     },5800);
+         if(!overlay.hidden && !stage.hidden) finishCelebration();
+       },10500);
+       for(let i=0;i<10;i++)setTimeout(()=>burst(),i*260);
+     },900);
    }
  },1000);
 }
