@@ -70,7 +70,7 @@ function render(){
  if(p.body) html+=`<p class="${p.letter?'letter':''}">${p.body}</p>`;
  if(p.list) html+=`<ul>${p.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  if(p.gallery) html+=`<div class="gallery">${Array.from({length:7},(_,i)=>`<img src="photos/photo${i+1}.jpg" alt="Memory ${i+1}" onerror="this.style.opacity='.22';this.title='Add photos/photo${i+1}.jpg'">`).join('')}</div>`;
- html+=`<div class="actions">${index>0?' <button class="back" onclick="prev()">← Back</button>':''}<button onclick="next()">${p.btn}</button></div>`;
+ html+=`<div class="actions">${index>0?'<button class="back" onclick="prev()">← Back</button>':''}<button onclick="next()">${p.btn}</button></div>`;
  card.innerHTML=html; if(p.fire) fireworks();
 }
 function startCelebration(){
@@ -114,7 +114,7 @@ render();
 // Lightweight canvas fireworks
 const c=document.getElementById('sky'),ctx=c.getContext('2d');let W,H,particles=[];
 function resize(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',resize);resize();
-function burst(x=Math.random()*W,y=Math.random()*H*.55){for(let i=0;i<65;i++){let a=Math.PI*2*i/65,s=1+Math.random()*4;particles.push({x:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*30,hue:Math.random()*360})}}
+function burst(x=Math.random()*W,y=Math.random()*H*.55){for(let i=0;i<65;i++){let a=Math.PI*2*i/65,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*30,hue:Math.random()*360})}}
 function fireworks(){for(let i=0;i<5;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.15+Math.random()*.45)),i*260)}
 function animate(){ctx.clearRect(0,0,W,H);particles=particles.filter(p=>p.life-->0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.life/90})`;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()}if(Math.random()<.018)burst();requestAnimationFrame(animate)}animate();
 </script></body></html>
