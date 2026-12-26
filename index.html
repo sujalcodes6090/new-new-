@@ -189,7 +189,7 @@ const pages = [
 {tag:"Let's celebrate",emoji:"🎆",title:"3… 2… 1… HAPPY NEW YEAR!",body:"ham dono ki friendship ke naam! Iss saal naye adventures, endless laughs aur unforgettable memories banayein. Fireworks time!",fire:true,btn:"Aur ek surprise"},
 {tag:"One more memory",emoji:"💞",title:"You + Me = Chaos & Comedy",body:"Kabhi hasi, kabhi drama, kabhi random talks — hamari dosti ka har moment apni jagah priceless hai. Aise hi pagalpan chalta rehna chahiye!",btn:"Almost there"},
 {tag:"A heartfelt note",emoji:"💌",title:"Dear Bestie…",body:"Khushi, thank you for being my bestie. Main dua karta hoon ki tumhara har din pichhle din se zyada beautiful ho. Dooriyan ya busy schedules kuch bhi ho, hamari dosti hamesha special rahegi. — Tumhara Bestu, Sujal",letter:true,btn:"Final surprise"},
-{tag:"Made with friendship",emoji:"🥂",title:"Once again, Happy New Year!",body:"Keep shining, keep smiling, and keep being YOU. Lots of bestu wala pyaar! ❤️ — Sujal",fire:true,btn:"Replay from start ↻",end:true}
+{tag:"Made with friendship",emoji:"🥂",title:"Once again, Happy New Year!",body:"Keep shining, keep smiling, and keep being YOU. Lots of bestu wala pyaar! ❤️ — Sujal",fire:true,btn:"Apka award",end:true}
 ];
 
 // Five additional surprise pages (the original 12 pages above are unchanged).
@@ -213,7 +213,7 @@ function revealWish(which){
  requestAnimationFrame(()=>box.classList.add('show'));
 }
 function revealFortune(){
- const fortunes=["2027: Aapke liye unexpected happy moments loading… 💗","2027: Confidence high, worries low, aur memories unlimited! ✨","2027: Aapke efforts ko beautiful results milne wale hain. 🌟","2027: More laughter, new adventures and lots of reasons to smile! 🌷"];
+ const fortunes=["2027 ki Bhavishyavani😁: Naye saal mein khushiyan double, tension zero, aur bestie ke saath masti full-on hone wali hai.🧿❤️"];
  const box=document.getElementById('fortuneResult');if(!box)return;
  box.textContent=fortunes[Math.floor(Math.random()*fortunes.length)];
  box.animate([{opacity:0,transform:'translateY(12px) scale(.96)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:550,easing:'ease-out'});
