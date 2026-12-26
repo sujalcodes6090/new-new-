@@ -40,9 +40,9 @@ ul{padding-left:20px;text-align:left;line-height:2;color:#ffeaf5}
 .countdown-number{font-size:clamp(110px,30vw,220px);font-weight:900;line-height:.9;background:linear-gradient(180deg,#fff,#ffc5e2,#ffe18a);color:transparent;background-clip:text;filter:drop-shadow(0 12px 35px #ff5caa55);animation:countPop .8s ease}
 .countdown-happy{font-size:clamp(42px,10vw,92px);font-weight:900;margin:0;background:linear-gradient(90deg,#fff,#ffc5e2,#ffe18a);color:transparent;background-clip:text;filter:drop-shadow(0 12px 35px #ff5caa55);animation:countPop .8s ease}
 @keyframes countPop{0%{opacity:0;transform:scale(.55)}25%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
-.teddy-scene{position:absolute;left:50%;bottom:-24px;width:min(360px,78vw);height:min(380px,58vh);transform:translateX(-50%) translateY(115%) scale(.55);opacity:0;pointer-events:none;z-index:22}
+.teddy-scene{position:absolute;left:50%;top:28%;width:min(360px,78vw);height:min(330px,52vh);transform:translateX(-50%) translateX(-70vw) scale(.62);opacity:0;pointer-events:none;z-index:22}
 .teddy-scene.hidden{opacity:0!important}
-.teddy-scene.appear{animation:teddyCome 3.8s cubic-bezier(.18,.72,.22,1) forwards}
+.teddy-scene.appear{animation:teddyCome 4.2s cubic-bezier(.18,.72,.22,1) forwards}
 .teddy{position:absolute;left:50%;bottom:0;width:210px;height:265px;transform:translateX(-50%)}
 .teddy-ear{position:absolute;top:7px;width:68px;height:68px;border-radius:50%;background:#a96f48;border:9px solid #6f412b;box-shadow:inset 0 0 0 10px #c48a60}
 .teddy-ear.left{left:18px}.teddy-ear.right{right:18px}
@@ -56,19 +56,27 @@ ul{padding-left:20px;text-align:left;line-height:2;color:#ffeaf5}
 .teddy-belly{position:absolute;left:50%;bottom:18px;width:78px;height:88px;transform:translateX(-50%);border-radius:50%;background:#cf9d72}
 .teddy-arm{position:absolute;z-index:5;top:105px;width:58px;height:125px;border-radius:40px;background:#9b6542;border:6px solid #74462f;transform-origin:top center}
 .teddy-arm.left{left:-2px;transform:rotate(24deg)}.teddy-arm.right{right:-2px;transform:rotate(-50deg);animation:rightHand 3.8s ease-in-out forwards}
-.bouquet{position:absolute;z-index:8;right:-76px;bottom:-2px;width:112px;height:150px;transform:rotate(-8deg);filter:drop-shadow(0 10px 12px #0007)}
+.teddy-leg{position:absolute;z-index:0;bottom:-8px;width:68px;height:82px;border-radius:45%;background:#92583a;border:6px solid #74462f}
+.teddy-leg.left{left:20px;animation:leftWalk .6s ease-in-out infinite alternate}.teddy-leg.right{right:20px;animation:rightWalk .6s ease-in-out infinite alternate}
+.teddy-shadow{position:absolute;left:50%;bottom:-19px;width:180px;height:24px;transform:translateX(-50%);border-radius:50%;background:#0009;filter:blur(5px)}
+.bouquet{position:absolute;z-index:9;right:-76px;bottom:-2px;width:112px;height:150px;transform:rotate(-8deg);filter:drop-shadow(0 10px 12px #0007);animation:bouquetForward 4.2s cubic-bezier(.18,.72,.22,1) forwards}
 .bouquet-wrap{position:absolute;z-index:1;left:29px;bottom:-4px;width:62px;height:78px;background:linear-gradient(135deg,#f7ead8,#d7b7a3);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:8px}
 .bouquet-ribbon{position:absolute;z-index:3;left:43px;bottom:21px;width:38px;height:13px;border-radius:50%;background:#df1f45;transform:rotate(-5deg)}
 .flower{position:absolute;z-index:2;width:42px;height:42px;border-radius:50%;background:#b20d2d;box-shadow:inset 0 0 0 8px #e43755,inset 0 0 0 12px #9d1028}
 .flower:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:#ffd978}
 .flower.f1{left:10px;top:42px}.flower.f2{left:38px;top:14px}.flower.f3{right:-2px;top:47px}.flower.f4{left:36px;top:63px}.flower.f5{left:2px;top:78px}
 .bouquet-stem{position:absolute;z-index:0;left:49px;bottom:8px;width:8px;height:92px;border-radius:8px;background:#4d7435;transform:rotate(-4deg)}
-@keyframes teddyCome{0%{opacity:0;transform:translateX(-50%) translateY(115%) scale(.55)}18%{opacity:1;transform:translateX(-50%) translateY(34%) scale(.75)}58%{opacity:1;transform:translateX(-50%) translateY(5%) scale(.92)}78%,100%{opacity:1;transform:translateX(-50%) translateY(-8%) scale(1.18)}}
-@keyframes rightHand{0%,20%{transform:rotate(-50deg)}55%,100%{transform:rotate(-72deg)}}
+.bouquet-label{position:absolute;z-index:12;left:50%;top:-54px;min-width:max-content;transform:translateX(-50%) translateY(12px) scale(.8);padding:9px 15px;border-radius:999px;background:#fff;color:#a41438;font-family:Georgia,serif;font-size:19px;font-weight:800;box-shadow:0 8px 25px #0005;opacity:0;animation:labelAppear 4.2s ease forwards}
+@keyframes teddyCome{0%{opacity:0;transform:translateX(-50%) translateX(-70vw) scale(.62)}12%{opacity:1}52%{opacity:1;transform:translateX(-50%) translateX(-8vw) scale(.82)}72%{opacity:1;transform:translateX(-50%) translateX(0) scale(.96)}100%{opacity:1;transform:translateX(-50%) translateX(0) scale(1.12)}}
+@keyframes rightHand{0%,45%{transform:rotate(-50deg)}58%,100%{transform:rotate(-76deg)}}
+@keyframes bouquetForward{0%,58%{transform:rotate(-8deg) translate(0,0) scale(.88)}82%,100%{transform:rotate(-18deg) translate(78px,-28px) scale(1.35)}}
+@keyframes labelAppear{0%,62%{opacity:0;transform:translateX(-50%) translateY(12px) scale(.8)}78%,100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes leftWalk{from{transform:rotate(8deg)}to{transform:rotate(-8deg)}}
+@keyframes rightWalk{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 </style>
 </head>
 <body><canvas id="sky"></canvas><div class="glow"></div><div class="progress" id="progress"></div><div class="counter" id="counter">01 / 12</div>
-<div class="countdown-overlay" id="countdownOverlay" hidden><div class="countdown-content"><div class="countdown-number" id="countdownText"></div></div><div class="teddy-scene" id="teddyScene" aria-hidden="true"><div class="teddy"><div class="teddy-ear left"></div><div class="teddy-ear right"></div><div class="teddy-head"><div class="teddy-eye left"></div><div class="teddy-eye right"></div><div class="teddy-muzzle"><div class="teddy-nose"></div><div class="teddy-mouth"></div></div></div><div class="teddy-body"><div class="teddy-belly"></div></div><div class="teddy-arm left"></div><div class="teddy-arm right"></div><div class="bouquet"><div class="bouquet-stem"></div><div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><div class="flower f4"></div><div class="flower f5"></div><div class="bouquet-wrap"></div><div class="bouquet-ribbon"></div></div></div></div></div>
+<div class="countdown-overlay" id="countdownOverlay" hidden><div class="countdown-content"><div class="countdown-number" id="countdownText"></div></div><div class="teddy-scene" id="teddyScene" aria-hidden="true"><div class="teddy"><div class="teddy-shadow"></div><div class="teddy-ear left"></div><div class="teddy-ear right"></div><div class="teddy-head"><div class="teddy-eye left"></div><div class="teddy-eye right"></div><div class="teddy-muzzle"><div class="teddy-nose"></div><div class="teddy-mouth"></div></div></div><div class="teddy-body"><div class="teddy-belly"></div></div><div class="teddy-leg left"></div><div class="teddy-leg right"></div><div class="teddy-arm left"></div><div class="teddy-arm right"></div><div class="bouquet"><div class="bouquet-label">Apke liye</div><div class="bouquet-stem"></div><div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><div class="flower f4"></div><div class="flower f5"></div><div class="bouquet-wrap"></div><div class="bouquet-ribbon"></div></div></div></div></div>
 <main class="wrap"><section class="card" id="card" aria-live="polite"></section></main>
 <script>
 const pages = [
@@ -143,7 +151,7 @@ function startCelebration(){
          index=1;
          render();
        },500);
-     },4300);
+     },5800);
    }
  },1000);
 }
